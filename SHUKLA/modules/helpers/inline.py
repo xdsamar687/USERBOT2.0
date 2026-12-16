@@ -59,7 +59,7 @@ sʜᴜᴋʟᴀ ᴜsᴇʀʙᴏᴛ  » {__version__} ✨
 
 async def run_async_inline():
 
-    @bot.on_message(filters.command("start"))
+    @bot.on_message(filters.private & filters.command("start"))
     async def start_command(client, message):
         await message.reply_text(
             "👋 Hello! I am the USERBOT2.0 Helper Bot.\n\n"
