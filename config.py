@@ -1,27 +1,25 @@
+import os
 from typing import List, Optional
 
-# Get this both from https://my.telegram.org/. Account login required.
-API_ID: str | int = "10187126"
-API_HASH: str = "ff197c0d23d7fe54c89b44ed092c1752"
+# Required Telegram credentials: set these in Railway Variables.
+API_ID: str | int = os.getenv("API_ID", "")
+API_HASH: str = os.getenv("API_HASH", "")
+SESSION: str = os.getenv("SESSION", "")
+BOT_TOKEN: str = os.getenv("BOT_TOKEN", "")
 
-# Get from https://telegram.tools
-SESSION: str = "" # Example: "sessionqwertyuiopasdfghjkl..."
-BOT_TOKEN: str = "" # Get from https://t.me/BotFather
+# Optional settings
+DB_URL: Optional[str] = os.getenv("DB_URL", "")
+OtherSessions: Optional[List[str]] = [
+    s.strip() for s in os.getenv("OtherSessions", "").split(",") if s.strip()
+]
+PREFIX: List[str] = [
+    s.strip() for s in os.getenv("PREFIX", ".").split(",") if s.strip()
+]
+GEMINI_API_KEY: Optional[str] = os.getenv("GEMINI_API_KEY", "")
+WEB_URL: Optional[str] = os.getenv("WEB_URL", "")
 
-# --- Optional ---
-DB_URL: Optional[str] = "" # PostgreSQL URL. Optional it will fallback to SQLite if not provided.
-OtherSessions: Optional[List[str]] = [] # Example: ["session1", "session2", ...] (High performance & memory usage)
-PREFIX: List[str] = [".","~","$","^"]
-GEMINI_API_KEY: Optional[str] = "" # Get it from https://aistudio.google.com/app/api-keys
-WEB_URL: Optional[str] = "" # Paste your app web url if you're using render to host. this makes bot alive forever.
+# Service endpoints used by HazelUB
+DazzerBot: str = "@Dazzerbot"
+LRCLIB: str = "https://lrclib.net"
 
-# No need to change (almost all time)
-DazzerBot: str = "@Dazzerbot" # This bot allows us to download songs
-LRCLIB: str = "https://lrclib.net" # This API allows us to get lyrics of songs
-
-""" Tip(s):
-* Pyrogram session(s) are only allowed.
-* You can use Bot's session in BOT_TOKEN var. to avoid login errors.
-* Never share your session with anyone. They can hack your account easily."""
-# Created by: @DevsBase & @Otazuki
-# Best userbot in Telegram!
+# Created by DevsBase & Otazuki. Original license is in LICENSE.
