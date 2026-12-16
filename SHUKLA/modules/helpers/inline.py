@@ -5,6 +5,7 @@ from ... import PLUGINS as plugs
 from .buttons import *
 from .wrapper import *
 from pyrogram.types import *
+from pyrogram import filters
 
 
 async def help_menu_logo(answer):
@@ -57,6 +58,17 @@ sʜᴜᴋʟᴀ ᴜsᴇʀʙᴏᴛ  » {__version__} ✨
 
 
 async def run_async_inline():
+
+    @bot.on_message(filters.command("start"))
+    async def start_command(client, message):
+        await message.reply_text(
+            "👋 Hello! I am the USERBOT2.0 Helper Bot.\n\n"
+            "I provide the userbot help menu through inline mode. "
+            "Type @"
+            + (client.me.username or "")
+            + " help_menu_text in any chat to open the help menu."
+        )
+
     @bot.on_inline_query()
     @inline_wrapper
     async def inline_query_handler(bot, query):
