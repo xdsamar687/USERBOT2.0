@@ -23,6 +23,6 @@ SafoneAPI
 youtube-search
 youtube-search-python
 py-tgcalls==0.9.7
-git+https://github.com/yt-dlp/yt-dlp
+yt-dlp==2024.7.25
 git+https://gitlab.com/Badmunda98/PyroB
 git+https://gitlab.com/Badmunda98/py-googletrans
