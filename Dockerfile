@@ -1,6 +1,8 @@
 FROM nikolaik/python-nodejs:python3.10-nodejs19
 
-RUN sed -i 's|http://deb.debian.org/debian|http://archive.debian.org/debian|g' /etc/apt/sources.list && \
+# Remove the unused Yarn APT source; its signing key is unavailable in this base image.
+RUN rm -f /etc/apt/sources.list.d/*yarn* /etc/apt/sources.list.d/*Yarn* && \
+    sed -i 's|http://deb.debian.org/debian|http://archive.debian.org/debian|g' /etc/apt/sources.list && \
     sed -i '/security.debian.org/d' /etc/apt/sources.list && \
     apt-get update && \
     apt-get install -y --no-install-recommends ffmpeg aria2 && \
